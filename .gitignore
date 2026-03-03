@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Scan: Zahra</title>
+
+<style>
+body{
+    background:black;
+    color:#00ff9c;
+    font-family: "Courier New", monospace;
+    padding:40px;
+}
+
+#terminal{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#00ff9c;
+    color:black;
+}
+
+#no{
+    background:#ff4d4d;
+    color:white;
+    position:absolute;
+}
+
+#buttons{
+    display:none;
+    margin-top:30px;
+}
+
+#final{
+    display:none;
+    font-size:28px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<div id="buttons">
+<button id="yes" onclick="yesClicked()">YES ❤️</button>
+<button id="no" onmouseover="moveNo()">NO 🙄</button>
+</div>
+
+<div id="final">
+ACCESS GRANTED ❤️  
+<br><br>
+Zahra (22) + Me = Official Couple  
+<br><br>
+Congratulations Zahra...  
+You just unlocked **Boyfriend Mode** 😎
+</div>
+
+<script>
+
+const lines = [
+"Booting LoveOS v1.0...",
+"Loading romantic algorithms...",
+"Scanning target: Zahra",
+"Age detected: 22",
+"Checking smile level...",
+"Smile level: Dangerous ❤️",
+"Checking compatibility...",
+"Compatibility result: 99.98%",
+"WARNING: Heart stolen detected.",
+"",
+"FINAL QUESTION INITIALIZED...",
+"",
+"Zahra, will you be my girlfriend?"
+];
+
+let i = 0;
+
+function typeLine(){
+    if(i < lines.length){
+        document.getElementById("terminal").innerHTML += lines[i] + "<br>";
+        i++;
+        setTimeout(typeLine, 900);
+    } else {
+        document.getElementById("buttons").style.display = "block";
+    }
+}
+
+typeLine();
+
+function moveNo(){
+    const btn = document.getElementById("no");
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+function yesClicked(){
+    document.getElementById("final").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
